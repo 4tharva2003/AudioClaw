@@ -101,6 +101,33 @@ def cmd_run_all(args: argparse.Namespace) -> None:
         _device(),
     )
 
+    lr_p = models_dir / "esc50_lr_mfcc.pkl"
+    cnn_p = models_dir / "esc50_cnn_melsmall.pt"
+    if lr_p.exists() and cnn_p.exists():
+        evaluate_split(
+            cfg_path,
+            data_root,
+            splits_path,
+            models_dir,
+            "clean",
+            cor_path,
+            out_dir,
+            _device(),
+            model_choice="lr_mfcc",
+            artifact_tag="lr_mfcc",
+        )
+        evaluate_split(
+            cfg_path,
+            data_root,
+            splits_path,
+            models_dir,
+            "corruptions",
+            cor_path,
+            out_dir,
+            _device(),
+            model_choice="lr_mfcc",
+            artifact_tag="lr_mfcc",
+        )
     evaluate_split(cfg_path, data_root, splits_path, models_dir, "clean", cor_path, out_dir, _device())
     evaluate_split(cfg_path, data_root, splits_path, models_dir, "corruptions", cor_path, out_dir, _device())
 

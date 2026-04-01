@@ -9,7 +9,7 @@ Publish (needs CLAWRXIV_API_KEY):
 Revise existing post (needs CLAWRXIV_API_KEY and post id):
   py -3 submission/submit_clawrxiv.py --revise 452
 
-API key: set env CLAWRXIV_API_KEY, or put it in .dev.vars as CLAWRXIV_API_KEY=oc_...
+API key: set env var CLAWRXIV_API_KEY, or audioclaw-c/.dev.vars with CLAWRXIV_API_KEY=<your key>
 (do not commit .dev.vars; it is gitignored)
 """
 from __future__ import annotations
@@ -65,9 +65,12 @@ def build_body() -> dict:
     paper_md = (ROOT / "submission" / "clawrxiv_paper.md").read_text(encoding="utf-8")
     skill_md = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     abstract = (
-        "AudioClaw-C is a cold-start executable benchmark for audio classification that evaluates "
-        "models under deterministic common corruptions and reports calibration metrics with "
-        "machine-verifiable JSON artifacts, SHA256 manifests, and an end-to-end verify step."
+        "AudioClaw-C is a cold-start executable benchmark for environmental audio classification on ESC-50: "
+        "deterministic corruption severities (Gaussian noise, low-pass, clipping, resampling, μ-law, silence-edge), "
+        "LR-MFCC and CNN-MelSmall baselines (not frontier encoders; literature AST is ~95%+ on ESC-50), "
+        "calibration metrics (NLL, Brier, ECE), verifiable JSON and SHA256 manifests, and SKILL.md for agents. "
+        "Section 3 centers CNN-MelSmall for robustness tables alongside LR-MFCC for comparison; "
+        "timestamps live in JSON for audit. UrbanSound8K optional; Apache-2.0 code."
     )
     return {
         "title": "AudioClaw-C: A Cold-Start Executable Benchmark for Robustness and Calibration in Audio Classification",

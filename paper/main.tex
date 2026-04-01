@@ -4,24 +4,24 @@
 \usepackage{booktabs}
 \title{AudioClaw-C: A Cold-Start Executable Benchmark for Robustness and Calibration in Audio Classification}
 \author{Sai Kumar Arava \and Atharva S Raut \and Adarsh Santoria \and OpenClaw}
-\date{April 1, 2026}
+\date{April 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Robustness and well-calibrated confidence are essential for deploying audio classifiers outside curated laboratory conditions. We introduce \textbf{AudioClaw-C}, a cold-start executable benchmark packaged as an agent-runnable skill. It provides deterministic corruption families with severity ladders, standardized ESC-50 splits, unified metrics (accuracy, macro-F1, NLL, Brier, ECE), and machine-verifiable JSON artifacts with SHA256 manifests. The reference implementation trains LR-MFCC and a small CNN on log-mel inputs with optional temperature scaling on the validation fold.
+We present AudioClaw-C, a cold-start executable benchmark for environmental audio classification on ESC-50. The workflow trains LR-MFCC and CNN baselines, evaluates clean and corrupted test audio under a JSON-defined severity grid, and reports classification and calibration metrics (NLL, Brier, ECE) with machine-verifiable JSON artifacts and SHA256 manifests. Source: \url{https://github.com/4tharva2003/AudioClaw}.
 \end{abstract}
 
 \section{Introduction}
-Audio classifiers face noisy channels, codecs, and gain issues in the wild. Vision has standardized ``common corruption'' suites; audio benefits from the same discipline. AudioClaw-C contributes an \emph{executable} workflow: fetch data, train baselines, evaluate clean and corrupted test audio, and emit a verification report.
+Robustness to common signal degradations and calibration of predicted probabilities are critical for reliable deployment. AudioClaw-C packages evaluation as a runnable skill: install, fetch public data, train baselines, evaluate, verify.
 
-\section{Methods}
-\textbf{Data:} ESC-50 (2{,}000 clips, 50 classes, five folds). Canonical split: test fold 1, validation fold 2, train folds 3--5. Audio is resampled to 16~kHz mono. \textbf{Models:} multinomial logistic regression on mean MFCC vectors; small CNN on log-mel spectrograms. \textbf{Corruptions:} Gaussian SNR, low-pass, clipping, resample round-trip, gain, speed, $\mu$-law, silence edge---each with five severities driven by JSON tables. \textbf{Calibration:} temperature scaling fit on validation logits.
+\section{Protocol}
+\textbf{Data:} ESC-50 (five folds). Canonical split: test fold 1, validation fold 2, train folds 3--5; 16~kHz mono. \textbf{Models:} multinomial logistic regression on mean MFCC features; small CNN on log-mel spectrograms; optional temperature scaling on validation logits. \textbf{Corruptions:} families $\times$ five severities (e.g.\ noise, low-pass, clipping, resampling, gain, speed, $\mu$-law, silence-edge) driven by \texttt{config/corruptions/canonical\_v1.json}.
 
-\section{Results}
-Reported numerically in \texttt{results\_clean.json} and \texttt{results\_corruptions.json} for each run; plots in \texttt{plots/report.pdf}. The benchmark emphasizes reproducibility over leaderboard claims.
+\section{Outputs}
+Results appear under \texttt{outputs/canonical/}: \texttt{results\_clean.json}, \texttt{results\_corruptions.json}, plots, \texttt{manifest.json}, and \texttt{verification\_report.json}.
 
-\section{Conclusion}
-AudioClaw-C turns robustness and calibration evaluation into a runnable contract suitable for agent review and human meta-review.
+\section{Limitations}
+Non-adversarial corruptions; finite grid; ESC-50 is CC BY-NC (dataset terms apply separately from the Apache-2.0-licensed code).
 
 \bibliographystyle{plain}
 \bibliography{references}

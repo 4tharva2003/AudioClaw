@@ -245,7 +245,11 @@ def evaluate_split(
     corruption_cfg_path: Path,
     out_dir: Path,
     device: torch.device,
+    model_choice: str = "auto",
+    artifact_tag: str | None = None,
 ) -> None:
+    """Evaluate one model. model_choice: auto (prefer CNN if trained), lr_mfcc, cnn_melsmall.
+    artifact_tag e.g. 'lr_mfcc' writes results_clean_lr_mfcc.json (sidecar); None writes primary names."""
     cfg = load_yaml(config_path)
     set_global_seed(int(cfg["run_seed"]))
     cor = load_corruption_cfg(corruption_cfg_path)
@@ -266,9 +270,23 @@ def evaluate_split(
     if (models_dir / "esc50_cnn_melsmall.pt").exists():
         cnn_ckpt = torch.load(models_dir / "esc50_cnn_melsmall.pt", map_location="cpu")
 
-    use_cnn = cnn_ckpt is not None
-    if not use_cnn and lr_pack is None:
+    if lr_pack is None and cnn_ckpt is None:
         raise FileNotFoundError("No trained model found in " + str(models_dir))
+
+    use_cnn: bool
+    if model_choice == "lr_mfcc":
+        if lr_pack is None:
+            raise FileNotFoundError("LR-MFCC checkpoint not found")
+        use_cnn = False
+    elif model_choice == "cnn_melsmall":
+        if cnn_ckpt is None:
+            raise FileNotFoundError("CNN checkpoint not found")
+        use_cnn = True
+    else:
+        # auto: prefer CNN when available (stronger baseline for robustness reporting)
+        use_cnn = cnn_ckpt is not None
+        if not use_cnn and lr_pack is None:
+            raise FileNotFoundError("No trained model found in " + str(models_dir))
 
     if use_cnn:
         name = "cnn_melsmall"
@@ -312,11 +330,14 @@ def evaluate_split(
         "seed": int(cfg["run_seed"]),
         "timestamp_utc": ts,
     }
-    (out_dir / "results_clean.json").write_text(json.dumps(clean_payload, indent=2), encoding="utf-8")
-    cal = {"n_bins": 15, "ece_top_class": metrics["ece"], "temperature": temp}
-    (out_dir / "calibration.json").write_text(json.dumps(cal, indent=2), encoding="utf-8")
-    per_class = {"note": "top-class ECE in metrics; multiclass Brier/NLL reported", "n_classes": int(probs.shape[1])}
-    (out_dir / "per_class.json").write_text(json.dumps(per_class, indent=2), encoding="utf-8")
+    primary = artifact_tag is None
+    clean_fname = "results_clean.json" if primary else f"results_clean_{artifact_tag}.json"
+    (out_dir / clean_fname).write_text(json.dumps(clean_payload, indent=2), encoding="utf-8")
+    if primary:
+        cal = {"n_bins": 15, "ece_top_class": metrics["ece"], "temperature": temp}
+        (out_dir / "calibration.json").write_text(json.dumps(cal, indent=2), encoding="utf-8")
+        per_class = {"note": "top-class ECE in metrics; multiclass Brier/NLL reported", "n_classes": int(probs.shape[1])}
+        (out_dir / "per_class.json").write_text(json.dumps(per_class, indent=2), encoding="utf-8")
 
     if mode != "corruptions":
         return
@@ -349,4 +370,5 @@ def evaluate_split(
                 }
             )
     rc = {"dataset": "esc50", "model": name, "corruption_grid": grid}
-    (out_dir / "results_corruptions.json").write_text(json.dumps(rc, indent=2), encoding="utf-8")
+    corr_fname = "results_corruptions.json" if primary else f"results_corruptions_{artifact_tag}.json"
+    (out_dir / corr_fname).write_text(json.dumps(rc, indent=2), encoding="utf-8")
