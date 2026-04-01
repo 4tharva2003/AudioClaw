@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["n_bins", "ece_top_class", "temperature"],
+  "properties": {
+    "n_bins": {"type": "integer"},
+    "ece_top_class": {"type": "number"},
+    "temperature": {"type": "number"}
+  }
+}

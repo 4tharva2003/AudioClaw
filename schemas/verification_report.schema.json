@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["passed", "failed_checks", "verification_marker"],
+  "properties": {
+    "passed": {"type": "boolean"},
+    "failed_checks": {"type": "array", "items": {"type": "string"}},
+    "verification_marker": {"type": "string"}
+  }
+}

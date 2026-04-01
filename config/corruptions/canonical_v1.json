@@ -1,0 +1,19 @@
+{
+  "version": "canonical_v1",
+  "global": {
+    "run_seed": 20260331,
+    "sample_rate_hz": 16000,
+    "clip_min": -1.0,
+    "clip_max": 1.0
+  },
+  "corruptions": [
+    {"name": "gaussian_snr", "severities": [1, 2, 3, 4, 5], "snr_db": [30, 20, 10, 5, 0]},
+    {"name": "lowpass", "severities": [1, 2, 3, 4, 5], "cutoff_hz": [7000, 5000, 3000, 2000, 1200]},
+    {"name": "clipping", "severities": [1, 2, 3, 4, 5], "abs_threshold": [0.95, 0.8, 0.6, 0.45, 0.3]},
+    {"name": "resample_roundtrip", "severities": [1, 2, 3, 4, 5], "sr_low": [12000, 8000, 6000, 4000, 3000]},
+    {"name": "gain_db", "severities": [1, 2, 3, 4, 5], "gain_db": [-3, -6, 6, 12, -12]},
+    {"name": "speed_resample", "severities": [1, 2, 3, 4, 5], "speed": [0.95, 0.9, 1.1, 0.8, 1.2]},
+    {"name": "mulaw", "severities": [1, 2, 3, 4, 5], "mu": [15, 31, 63, 127, 255]},
+    {"name": "silence_edge", "severities": [1, 2, 3, 4, 5], "pad_frac": [0.05, 0.1, 0.2, 0.3, 0.4]}
+  ]
+}

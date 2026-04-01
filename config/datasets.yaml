@@ -1,0 +1,8 @@
+esc50:
+  id: esc50
+  num_classes: 50
+  clip_seconds: 5.0
+urbansound8k:
+  id: urbansound8k
+  num_classes: 10
+  clip_seconds: 4.0

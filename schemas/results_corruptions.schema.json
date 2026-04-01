@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["corruption_grid", "dataset", "model"],
+  "properties": {
+    "dataset": {"type": "string"},
+    "model": {"type": "string"},
+    "corruption_grid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["corruption_name", "severity", "metrics", "n_examples"],
+        "properties": {
+          "corruption_name": {"type": "string"},
+          "severity": {"type": "integer"},
+          "n_examples": {"type": "integer"},
+          "metrics": {"type": "object"}
+        }
+      }
+    }
+  }
+}

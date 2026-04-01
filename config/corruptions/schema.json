@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AudioClaw-C corruption config",
+  "type": "object",
+  "required": ["version", "global", "corruptions"],
+  "properties": {
+    "version": {"type": "string"},
+    "global": {
+      "type": "object",
+      "required": ["run_seed", "sample_rate_hz", "clip_min", "clip_max"],
+      "properties": {
+        "run_seed": {"type": "integer"},
+        "sample_rate_hz": {"type": "integer"},
+        "clip_min": {"type": "number"},
+        "clip_max": {"type": "number"}
+      }
+    },
+    "corruptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "severities"],
+        "properties": {
+          "name": {"type": "string"},
+          "severities": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    }
+  }
+}

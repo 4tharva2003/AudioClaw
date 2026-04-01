@@ -1,0 +1,21 @@
+dataset: esc50
+data_root: data/raw/esc50
+sample_rate_hz: 16000
+run_seed: 20260331
+split_policy: fold1_test_fold2_val_fold345_train
+models:
+  - lr_mfcc
+  - cnn_melsmall
+train:
+  epochs_cnn: 5
+  batch_size: 32
+  lr: 0.001
+  num_workers: 0
+features:
+  n_mfcc: 40
+  n_mels: 64
+  n_fft: 400
+  hop_length: 160
+  win_length: 400
+calibration:
+  temperature_fit: true

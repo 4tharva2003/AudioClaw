@@ -1,0 +1,2 @@
+[console_scripts]
+audioclaw = audioclaw.cli:main

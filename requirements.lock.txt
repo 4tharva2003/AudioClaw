@@ -1,0 +1,11 @@
+# Pinned for reproducible cold-start (install: pip install -r requirements.lock.txt)
+numpy==1.26.4
+scipy==1.13.1
+torch==2.2.2
+librosa==0.10.2
+soundfile==0.12.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+PyYAML==6.0.2
+jsonschema==4.23.0
+tqdm==4.66.5

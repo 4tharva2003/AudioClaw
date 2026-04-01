@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["dataset", "model", "split_policy", "metrics", "n_examples", "seed", "timestamp_utc"],
+  "properties": {
+    "dataset": {"type": "string"},
+    "model": {"type": "string"},
+    "split_policy": {"type": "string"},
+    "metrics": {
+      "type": "object",
+      "required": ["accuracy", "macro_f1", "nll", "brier", "ece"],
+      "properties": {
+        "accuracy": {"type": "number", "minimum": 0, "maximum": 1},
+        "macro_f1": {"type": "number", "minimum": 0, "maximum": 1},
+        "nll": {"type": "number", "minimum": 0},
+        "brier": {"type": "number", "minimum": 0},
+        "ece": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "n_examples": {"type": "integer", "minimum": 1},
+    "seed": {"type": "integer"},
+    "timestamp_utc": {"type": "string"}
+  }
+}
